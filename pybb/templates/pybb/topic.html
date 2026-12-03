@@ -10,6 +10,7 @@
 {% endblock title %}
 
 {% block extra_head %}
+{% if not topic.forum.category.internal %}
 <!-- extra head of topic.html -->
 <link rel="alternate" type="application/atom+xml"
       title="Latest Posts on forum '{{ topic.forum.name }}'"
@@ -17,6 +18,7 @@
 <link rel="alternate" type="application/atom+xml"
       title="Latest Topics on forum '{{ topic.forum.name }}'"
       href="{% url 'pybb_feed_topics' %}{{topic.forum.id}}/"/>
+{% endif %}
 {{ block.super }}
 {% endblock %}
 

@@ -7,12 +7,14 @@
 {% load static %}
 
 {% block extra_head %}
+{% if not forum.category.internal %}
 <link rel="alternate" type="application/atom+xml"
       title="Latest Posts on forum '{{ forum.name }}'"
       href="{% url 'pybb_feed_posts' %}{{forum.id}}/"/>
 <link rel="alternate" type="application/atom+xml"
       title="Latest Topics on forum '{{ forum.name }}'"
       href="{% url 'pybb_feed_topics' %}{{forum.id}}/"/>
+{% endif %}
 {{ block.super }}
 {% endblock %}
 
